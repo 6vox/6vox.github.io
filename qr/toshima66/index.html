@@ -62,11 +62,6 @@
       background-color: #000;
     }
 
-    .second-area.is-complete {
-      scroll-padding-bottom: 0;
-      padding-bottom: 40px;
-    }
-
     .typed-area {
       margin: 40px auto;
       text-align: center;
@@ -191,15 +186,7 @@
             document.querySelector('.qr-area').style.display = 'none';
             const secondArea = document.querySelector('.second-area');
             const typedElement = document.querySelector('#typed-element');
-            let followTyping = true;
             const scrollToLatest = function () {
-              if (!followTyping) {
-                return;
-              }
-              if ((typedElement.textContent || '').includes('聞かせてください')) {
-                followTyping = false;
-                return;
-              }
               const cursor = typedElement.nextElementSibling;
               const target = cursor && cursor.classList.contains('typed-cursor') ? cursor : typedElement;
               target.scrollIntoView({ block: 'end' });
@@ -216,21 +203,8 @@
               typeSpeed: 50,
               fadeOut: true,
               onComplete: function () {
-                followTyping = false;
                 typingObserver.disconnect();
-                const scrolled = secondArea.scrollTop;
-                const topBefore = secondArea.getBoundingClientRect().top;
-                secondArea.classList.add('is-complete');
-                secondArea.style.overflow = 'visible';
-                secondArea.style.flex = 'none';
-                secondArea.style.height = 'auto';
-                document.body.style.overflow = 'auto';
-                const topAfter = secondArea.getBoundingClientRect().top;
-                window.scrollTo(0, Math.max(0, scrolled - (topAfter - topBefore)));
-                window.scrollTo({
-                  top: document.body.scrollHeight,
-                  behavior: 'smooth'
-                });
+                document.querySelector('.link-area').scrollIntoView({ block: 'end' });
                 anime({
                   targets: '.link-area',
                   opacity: [0.1, 1],
