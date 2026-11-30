@@ -19,6 +19,7 @@
       color: #fff;
       flex-direction: column;
       flex-wrap: nowrap;
+      overflow: hidden;
       background-color: #000;
       font-family: 'PixelMplus10', 'Courier New', Courier, monospace;
       line-height: 1.8;
@@ -36,7 +37,7 @@
 
     .qr-area {
       display: flex;
-      justify-content: flex-start;
+      justify-content: center;
       flex-direction: column;
       align-items: center;
       height: 100vh;
@@ -45,12 +46,19 @@
     }
 
     .qr-area img {
-      margin-top: 25%;
       width: 30%;
     }
 
     .second-area {
       display: none;
+      align-self: stretch;
+      flex: 1 1 auto;
+      width: 100%;
+      min-height: 0;
+      overflow-y: auto;
+      scroll-padding-bottom: 25%;
+      padding-top: 25vh;
+      padding-bottom: 25vh;
       background-color: #000;
     }
 
@@ -60,7 +68,7 @@
     }
 
     .link-area {
-      margin: 60px auto;
+      margin: 60px auto 0;
       display: flex;
       flex-direction: row;
       gap: 20px;
@@ -176,16 +184,26 @@
           duration: duration,
           complete: function () {
             document.querySelector('.qr-area').style.display = 'none';
-            document.querySelector('.second-area').style.display = 'block';
+            const secondArea = document.querySelector('.second-area');
+            const typedElement = document.querySelector('#typed-element');
+            const scrollToLatest = function () {
+              const cursor = typedElement.nextElementSibling;
+              const target = cursor && cursor.classList.contains('typed-cursor') ? cursor : typedElement;
+              target.scrollIntoView({ block: 'end' });
+            };
+            secondArea.style.display = 'block';
+            const typingObserver = new MutationObserver(scrollToLatest);
+            typingObserver.observe(typedElement, {
+              childList: true,
+              characterData: true,
+              subtree: true,
+            });
             const typed = new Typed('#typed-element', {
               strings: messages,
               typeSpeed: 50,
               fadeOut: true,
               onComplete: function () {
-                window.scrollTo({
-                  top: document.body.scrollHeight,
-                  behavior: 'smooth'
-                });
+                typingObserver.disconnect();
                 anime({
                   targets: '.link-area',
                   opacity: [0.1, 1],
