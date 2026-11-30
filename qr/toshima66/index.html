@@ -204,7 +204,6 @@
               fadeOut: true,
               onComplete: function () {
                 typingObserver.disconnect();
-                document.querySelector('.link-area').scrollIntoView({ block: 'end' });
                 anime({
                   targets: '.link-area',
                   opacity: [0.1, 1],
