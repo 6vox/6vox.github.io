@@ -58,8 +58,13 @@
       min-height: 0;
       overflow-y: auto;
       scroll-padding-bottom: 25%;
-      padding-bottom: 40px;
+      padding-bottom: 25vh;
       background-color: #000;
+    }
+
+    .second-area.is-complete {
+      scroll-padding-bottom: 0;
+      padding-bottom: 40px;
     }
 
     .typed-area {
@@ -204,6 +209,7 @@
               fadeOut: true,
               onComplete: function () {
                 typingObserver.disconnect();
+                secondArea.classList.add('is-complete');
                 secondArea.scrollTo({
                   top: secondArea.scrollHeight,
                   behavior: 'smooth'
